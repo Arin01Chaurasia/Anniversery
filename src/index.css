@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-hand: 'Caveat', cursive;
+    --font-serif-ed: 'Cormorant Garamond', Georgia, serif;
+    --font-mono-tech: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-handwriting {
+  font-family: var(--font-hand);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif-ed);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono-tech);
+}
+
+/* 3D Polaroid Flip Utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Subtle analog film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Subtle shimmering chemical bath surface */
+@keyframes bathShimmer {
+  0%, 100% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.03);
+    opacity: 0.55;
+  }
+}
+
+.animate-bath-shimmer {
+  animation: bathShimmer 5.5s ease-in-out infinite;
+}
+
+/* Paper fiber texture for back of Polaroid */
+.polaroid-paper-back {
+  background-color: #f6f1e7;
+  background-image:
+    radial-gradient(rgba(120, 95, 70, 0.06) 1px, transparent 0),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(225, 214, 196, 0.35) 100%);
+  background-size: 14px 14px, 100% 100%;
+}
+
+/* Film sprocket holes pattern */
+.sprocket-strip {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 10px,
+    rgba(12, 8, 5, 0.92) 10px,
+    rgba(12, 8, 5, 0.92) 22px,
+    transparent 22px,
+    transparent 32px
+  );
+}
